@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ian Tuano · Aijin · creative portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- modern serif + sans for clean indie vibe -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #faf7f0;
+      background-image: radial-gradient(#e9e2d0 0.8px, transparent 0.8px);
+      background-size: 24px 24px;
+      font-family: 'Inter', sans-serif;
+      color: #2d2a24;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* scrapbook elements */
+    .scrap-card, .skill-card, .offer-card, .contact-card {
+      background: #fffef7;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03), 0 2px 4px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,240,0.8);
+      border-radius: 20px;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .polaroid-frame {
+      background: #ffffff;
+      padding: 1rem 1rem 1.5rem 1rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.1);
+      transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.2s;
+      transform-origin: center;
+    }
+
+    .polaroid-frame:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.01);
+      box-shadow: 0 20px 28px -12px rgba(0,0,0,0.2);
+    }
+
+    .lift-card {
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+    }
+    .lift-card:hover {
+      transform: translateY(-8px) rotate(0.5deg);
+      box-shadow: 0 20px 28px -12px rgba(0,0,0,0.15);
+    }
+
+    .tape-sticker {
+      position: absolute;
+      top: -12px;
+      left: 20px;
+      background: rgba(255,245,200,0.9);
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: #8b7a5b;
+      border-radius: 30px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      backdrop-filter: blur(2px);
+      letter-spacing: 0.5px;
+      transform: rotate(-3deg);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .doodle-divider {
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 20" fill="none"><path d="M0 10 L1200 10" stroke="%23d4c9aa" stroke-width="1.5" stroke-dasharray="6 6"/></svg>') repeat-x;
+      height: 20px;
+      opacity: 0.4;
+      margin: 2rem 0;
+    }
+
+    .nav-btn {
+      background: #fff9ef;
+      border: 1px solid #e5dbc9;
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 500;
+      color: #4a4238;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.9rem;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 2px 3px rgba(0,0,0,0.02);
+    }
+    .nav-btn i {
+      margin-right: 6px;
+      font-size: 0.85rem;
+    }
+    .nav-btn:hover {
+      background: #e9dfcf;
+      transform: translateY(-3px);
+      border-color: #cdbc9f;
+      color: #2b241c;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 500;
+      letter-spacing: -0.2px;
+    }
+    h1 {
+      font-size: 4rem;
+      font-weight: 600;
+      color: #2b2a26;
+    }
+    .subhead {
+      font-size: 1.25rem;
+      font-style: italic;
+      color: #7a6e58;
+      border-left: 3px solid #e2cfaa;
+      padding-left: 1rem;
+      margin-top: 0.2rem;
+    }
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+      background: #fff1e0;
+      padding: 0 1rem 0.2rem 1rem;
+      border-radius: 40px;
+      letter-spacing: -0.2px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .skill-card {
+      padding: 1.8rem 1.5rem;
+      border-radius: 28px;
+      background: #fffef5;
+      transition: all 0.2s;
+    }
+    .skill-card:hover {
+      transform: translateY(-6px) rotate(0.3deg);
+      background: #ffffff;
+    }
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #b48c5c;
+    }
+    .skill-title {
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin-bottom: 0.8rem;
+    }
+    .skill-list {
+      list-style: none;
+    }
+    .skill-list li {
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-list li i {
+      color: #bc9a6f;
+      width: 22px;
+    }
+
+    .offer-card, .contact-card {
+      padding: 2rem;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.8rem;
+    }
+    .contact-item {
+      background: #f8f2e6;
+      padding: 0.7rem 1.5rem;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      transition: all 0.2s;
+      border: 1px solid #e6d9c8;
+      cursor: default;
+    }
+    .contact-item:hover {
+      transform: scale(1.02);
+      background: #fff5e8;
+      border-color: #cbad83;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      font-size: 0.8rem;
+      color: #9b8f78;
+      border-top: 1px solid #e7dfd0;
+      padding-top: 2rem;
+    }
+
+    .hero-polaroid {
+      max-width: 700px;
+      margin: 0 auto 1rem;
+      background: white;
+      padding: 2rem 2rem 2rem 2rem;
+      border-radius: 28px;
+      box-shadow: 0 18px 28px -12px rgba(0,0,0,0.1);
+    }
+
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 720px) {
+      h1 { font-size: 2.8rem; }
+      h2 { font-size: 1.8rem; }
+      .container { padding: 1.2rem; }
+    }
+    .tape-right {
+      left: auto;
+      right: 20px;
+      top: -10px;
+      transform: rotate(4deg);
+    }
+    .section-spacer {
+      margin: 3rem 0 2rem;
+    }
+    .relative-wrap {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- HOME SECTION -->
+  <section id="home">
+    <div class="hero-polaroid relative-wrap">
+      <div class="tape-sticker"><i class="fas fa-palette"></i> ✦ my digital scrapbook</div>
+      <div class="tape-sticker tape-right"><i class="fas fa-star"></i> aijin's corner</div>
+      <h1>Ian Tuano</h1>
+      <div class="subhead">✦ You can call me <strong>Aijin</strong> ✦</div>
+      <div style="margin: 1.5rem 0 1rem; font-size: 1.05rem; line-height: 1.5; color: #3c352b;">
+        I'm a fresh senior high school graduate with a deep passion for creativity, digital work, and storytelling through design and writing.
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1rem 0 1.2rem;">
+        <span style="background:#f3ede3; padding: 0.3rem 1rem; border-radius: 40px; font-size:0.85rem;"><i class="fas fa-code"></i> creating simple websites</span>
+        <span style="background:#f3ede3; padding: 0.3rem 1rem; border-radius: 40px; font-size:0.85rem;"><i class="fas fa-newspaper"></i> designing publication materials</span>
+        <span style="background:#f3ede3; padding: 0.3rem 1rem; border-radius: 40px; font-size:0.85rem;"><i class="fas fa-feather-alt"></i> essays & poetry</span>
+      </div>
+      <div class="button-group">
+        <button class="nav-btn" data-nav="about"><i class="fas fa-user"></i> About</button>
+        <button class="nav-btn" data-nav="skills"><i class="fas fa-cog"></i> Skills</button>
+        <button class="nav-btn" data-nav="offer"><i class="fas fa-hands-helping"></i> What I Offer</button>
+        <button class="nav-btn" data-nav="contact"><i class="fas fa-envelope"></i> Contact</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="section-spacer">
+    <div style="text-align: center;"><h2><i class="fas fa-smile-wink"></i> about me</h2></div>
+    <div class="scrap-card lift-card" style="padding: 2rem; margin-top: 1rem;">
+      <div class="tape-sticker" style="top:-8px; left: 30px;">📖 creative explorer</div>
+      <p style="font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.2rem;">
+        I'm <strong>Ian Tuano (Aijin)</strong>, a creative and motivated fresh graduate who loves exploring both <strong>technical and artistic fields</strong>. 
+        I believe the best ideas come to life at the intersection of logic and imagination — whether I'm designing simple websites, crafting publication materials, 
+        or writing essays and poetry that capture emotion and perspective.
+      </p>
+      <p style="font-size: 1.05rem; line-height: 1.6;">
+        I'm always curious, always adapting. I thrive on transforming abstract ideas into meaningful outputs. 
+        My strengths include <strong>creativity, curiosity, adaptability,</strong> and a deep <strong>willingness to learn</strong> — I see every project as a chance to grow.
+      </p>
+      <div style="margin-top: 1.8rem; display: flex; gap: 0.8rem; justify-content: flex-end;">
+        <i class="fas fa-pencil-ruler" style="color:#b48c5c;"></i>
+        <i class="fas fa-laptop-code" style="color:#b48c5c;"></i>
+        <i class="fas fa-feather" style="color:#b48c5c;"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills" class="section-spacer">
+    <div style="text-align: center;"><h2><i class="fas fa-star-of-life"></i> skills & tools</h2></div>
+    <div class="skills-grid">
+      <div class="skill-card lift-card relative-wrap">
+        <div class="tape-sticker" style="top:-6px; left: 12px;">⚙️ technical</div>
+        <div class="skill-icon"><i class="fas fa-microchip"></i></div>
+        <div class="skill-title">Technical skills</div>
+        <ul class="skill-list">
+          <li><i class="fas fa-keyboard"></i> Encoding & document organization</li>
+          <li><i class="fas fa-code"></i> Creating simple websites (HTML/CSS/JS)</li>
+          <li><i class="fas fa-layer-group"></i> Layout design for publication materials</li>
+        </ul>
+      </div>
+      <div class="skill-card lift-card relative-wrap">
+        <div class="tape-sticker" style="top:-6px; left: 12px;">🎨 creative</div>
+        <div class="skill-icon"><i class="fas fa-paintbrush-fine"></i></div>
+        <div class="skill-title">Creative skills</div>
+        <ul class="skill-list">
+          <li><i class="fas fa-brush"></i> Designing publication materials (PubMats)</li>
+          <li><i class="fas fa-pen-fancy"></i> Essay writing</li>
+          <li><i class="fas fa-feather-alt"></i> Poetry writing</li>
+          <li><i class="fas fa-lightbulb"></i> Creative concept development</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT I CAN OFFER SECTION -->
+  <section id="offer" class="section-spacer">
+    <div style="text-align: center;"><h2><i class="fas fa-hands-helping"></i> what i can offer</h2></div>
+    <div class="offer-card lift-card relative-wrap">
+      <div class="tape-sticker" style="top:-12px; left: 20px;"><i class="fas fa-sparkles"></i> collaborative spirit</div>
+      <p style="font-size: 1.05rem; line-height: 1.55; max-width: 800px; margin: 0 auto;">
+        I love helping bring ideas to life — whether it's building a <strong>simple but elegant website</strong>, crafting <strong>visual publication materials</strong> 
+        that capture attention, or shaping stories through <strong>creative writing</strong>. I'm creative, reliable, and always eager to collaborate on meaningful projects. 
+        Let's make something beautiful together.
+      </p>
+      <div style="margin-top: 1.2rem; font-style: italic; color:#8e7b5f;">✦ fresh perspective + dedication ✦</div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION - static email and ig -->
+  <section id="contact" class="section-spacer">
+    <div style="text-align: center;"><h2><i class="fas fa-paper-plane"></i> let's connect</h2></div>
+    <div class="contact-card lift-card relative-wrap">
+      <div class="tape-sticker" style="top:-8px; left: 25px;">☕ drop a message</div>
+      <p style="font-size: 1rem; margin-bottom: 0.5rem;">I'd love to hear from you — collaborations, projects, or just a creative chat!</p>
+      <div class="contact-info">
+        <div class="contact-item"><i class="fas fa-envelope"></i> ianrosetuano26@email.com</div>
+        <div class="contact-item"><i class="fab fa-instagram"></i> aijmfdo.0m</div>
+      </div>
+      <div style="margin-top: 1rem; font-size: 0.85rem; background:#f9f2e6; display: inline-block; padding: 0.3rem 1rem; border-radius: 50px;">
+        <i class="fas fa-star"></i> open for collaboration & freelance
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="doodle-divider"></div>
+    <p>✦ digital scrapbook — designed with curiosity & code ✦ <br> © Ian Tuano (Aijin) — indie portfolio</p>
+  </footer>
+</div>
+
+<script>
+  // ----- SFX setup: soft paper tap / click sound (web audio) -----
+  let audioContext = null;
+  
+  function initAudio() {
+    if (audioContext) return audioContext;
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    return audioContext;
+  }
+  
+  function playClickSFX() {
+    try {
+      const ctx = initAudio();
+      if (ctx.state === 'suspended') {
+        ctx.resume();
+      }
+      const now = ctx.currentTime;
+      const oscillator = ctx.createOscillator();
+      const gainNode = ctx.createGain();
+      oscillator.connect(gainNode);
+      gainNode.connect(ctx.destination);
+      oscillator.frequency.value = 720;
+      gainNode.gain.value = 0.12;
+      oscillator.type = 'sine';
+      oscillator.start();
+      gainNode.gain.exponentialRampToValueAtTime(0.00001, now + 0.25);
+      oscillator.stop(now + 0.2);
+    } catch(e) {
+      console.log("SFX not supported", e);
+    }
+  }
+  
+  // Smooth scroll nav + SFX (About, Skills, What I Offer, Contact)
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      playClickSFX();
+      const targetId = btn.getAttribute('data-nav');
+      if (targetId) {
+        const targetSection = document.getElementById(targetId);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          btn.style.transform = 'scale(0.96)';
+          setTimeout(() => { btn.style.transform = ''; }, 150);
+        }
+      }
+    });
+  });
+
+  // Tilt effect for cards
+  const tiltElements = document.querySelectorAll('.lift-card, .polaroid-frame, .skill-card, .offer-card, .contact-card');
+  tiltElements.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      if (window.innerWidth > 800) {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = (y - centerY) / 35;
+        const rotateY = (centerX - x) / 35;
+        card.style.transform = `perspective(800px) rotateX(${rotateX * 0.5}deg) rotateY(${rotateY * 0.5}deg) translateY(-4px)`;
+        card.style.transition = 'transform 0.1s ease-out';
+      }
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = '';
+      card.style.transition = 'transform 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1), box-shadow 0.2s';
+    });
+  });
+
+  // random tape rotation
+  const tapes = document.querySelectorAll('.tape-sticker');
+  tapes.forEach(t => { t.style.transform = `rotate(${(Math.random() * 6 - 3).toFixed(1)}deg)`; });
+  
+  console.log("✨ Ready na! Na-remove na ang publication materials at creative writing sections. May SFX sa lahat ng nav buttons.");
+</script>
+</body>
+</html>
